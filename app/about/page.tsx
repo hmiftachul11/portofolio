@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Icon } from "@/components/Icon";
 import { Valley } from "@/components/Scenery";
-import { about, site } from "@/lib/content";
+import { about, asset, site } from "@/lib/content";
 
 export const metadata: Metadata = { title: "About", description: about.lead };
 
@@ -23,7 +23,7 @@ export default function About() {
       <div className="portrait">
         <div>
           {about.photo
-            ? <Image src={about.photo} alt={`Portrait of ${site.name}`} fill sizes="(max-width: 1024px) 216px, 12vw" />
+            ? <Image src={asset(about.photo)} alt={`Portrait of ${site.name}`} fill sizes="(max-width: 1024px) 216px, 12vw" />
             : <Valley person label="Illustrated portrait placeholder in front of mountains" />}
         </div>
         <p className="bubble">{about.greeting}</p>

@@ -20,13 +20,15 @@ Everything you read on the site comes from [`lib/content.ts`](lib/content.ts). I
 | Video on Career | Set `career.youtubeId` |
 | Social links | Fill in `href` in `socials`; empty ones show without a link |
 | Case study screens | Replace the fictional mock-ups in `components/Mockups.tsx` |
-| Domain | Set `NEXT_PUBLIC_SITE_URL` (used for Open Graph URLs) |
+| Domain | Set `NEXT_PUBLIC_SITE_URL` (used for Open Graph URLs); GitHub Pages sets it automatically |
 
 The contact form opens the visitor's email app; there is no backend.
 
 ## Deploy
 
-Import the repository in [Vercel](https://vercel.com/new). No configuration is needed.
+Every push to `main` builds the static site and publishes it to GitHub Pages: https://hmiftachul11.github.io/portofolio/
+
+First time only: in the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 
 ## Credits
 

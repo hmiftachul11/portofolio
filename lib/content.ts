@@ -2,6 +2,10 @@
  * All site content lives here. Edit this file to make the portfolio yours.
  * Anything marked TODO is placeholder text.
  */
+/** Adds the GitHub Pages subfolder to files served from /public. */
+export const asset = (path: string) =>
+  path.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}` : path;
+
 export const site = {
   // Set NEXT_PUBLIC_SITE_URL once you have a domain; used for Open Graph URLs.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

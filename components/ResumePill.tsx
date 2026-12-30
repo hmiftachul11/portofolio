@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/lib/content";
+import { asset, site } from "@/lib/content";
 import { Icon } from "./Icon";
 
 type Mode = "idle" | "download" | "copy" | "copied" | "failed";
@@ -37,7 +37,7 @@ export function ResumePill() {
         <span key={mode}>{labels[mode]}</span>
       </span>
       {site.resume ? (
-        <a className="pill-btn" href={site.resume} download aria-label="Download resume" {...hover("download")}><Icon name="download" /></a>
+        <a className="pill-btn" href={asset(site.resume)} download aria-label="Download resume" {...hover("download")}><Icon name="download" /></a>
       ) : (
         <button type="button" className="pill-btn" aria-label="Resume is coming soon" onClick={() => setMode("download")} {...hover("download")}><Icon name="download" /></button>
       )}

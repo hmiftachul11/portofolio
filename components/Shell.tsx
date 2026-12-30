@@ -20,7 +20,7 @@ const Transition = createContext<{ leaving: CardId | null; open: (id: CardId, e:
 export const useCardTransition = () => useContext(Transition);
 
 export function Shell({ children }: { children: ReactNode }) {
-  const path = usePathname();
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const router = useRouter();
   const [flood, setFlood] = useState<Flood | null>(null);
   const [drawer, setDrawer] = useState(false);
